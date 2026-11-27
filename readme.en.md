@@ -5,7 +5,7 @@
 **Manage clients, development projects, and project finances through a Java REST API.**
 
 ![Java 25](https://img.shields.io/badge/Java-25-ED8B00?style=flat-square)
-![Spring Boot 4.1.1](https://img.shields.io/badge/Spring_Boot-4.1.1-6DB33F?style=flat-square)
+![Spring Boot 4.2.0](https://img.shields.io/badge/Spring_Boot-4.2.0-6DB33F?style=flat-square)
 ![Database H2](https://img.shields.io/badge/Database-H2-09476B?style=flat-square)
 ![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square)
 
@@ -50,7 +50,7 @@ Built as a backend learning project, it brings together REST endpoints, business
 | Technology | Purpose |
 | --- | --- |
 | Java 25 | Application language and runtime |
-| Spring Boot 4.1.1 / Spring MVC | REST API and application configuration |
+| Spring Boot 4.2.0 / Spring MVC | REST API and application configuration |
 | Spring Security / BCrypt | Authentication, access control, and password hashing |
 | Auth0 Java JWT 4.6.2 | JWT issuance and verification |
 | Spring Data JPA / Hibernate | Persistence and entity mapping |

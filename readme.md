@@ -5,7 +5,7 @@
 [![Read this README in English](https://img.shields.io/badge/README-Read_in_English-0969DA?style=for-the-badge)](readme.en.md)
 
 ![Java 25](https://img.shields.io/badge/Java-25-ED8B00?style=flat-square)
-![Spring Boot 4.1.1](https://img.shields.io/badge/Spring_Boot-4.1.1-6DB33F?style=flat-square)
+![Spring Boot 4.2.0](https://img.shields.io/badge/Spring_Boot-4.2.0-6DB33F?style=flat-square)
 ![Banco H2](https://img.shields.io/badge/Banco-H2-09476B?style=flat-square)
 ![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square)
 
@@ -50,7 +50,7 @@ Desenvolvido como projeto de aprendizado em backend, reúne endpoints REST, regr
 | Tecnologia | Finalidade |
 | --- | --- |
 | Java 25 | Linguagem e ambiente de execução |
-| Spring Boot 4.1.1 / Spring MVC | API REST e configuração da aplicação |
+| Spring Boot 4.2.0 / Spring MVC | API REST e configuração da aplicação |
 | Spring Security / BCrypt | Autenticação, controle de acesso e hash de senhas |
 | Auth0 Java JWT 4.6.2 | Emissão e verificação de tokens JWT |
 | Spring Data JPA / Hibernate | Persistência e mapeamento de entidades |
