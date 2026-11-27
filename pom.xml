@@ -10,7 +10,7 @@
     </parent>
     <groupId>com.gustavomp</groupId>
     <artifactId>devtrackerapi</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>1.1.0</version>
     <name>DevTracker API</name>
     <description>DevTracker API</description>
     <url/>
