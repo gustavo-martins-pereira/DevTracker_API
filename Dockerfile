@@ -2,7 +2,7 @@ FROM eclipse-temurin:25-jre
 
 WORKDIR /app
 
-COPY target/devtrackerapi-0.0.1-SNAPSHOT.jar app.jar
+COPY target/devtrackerapi-*.jar app.jar
 
 EXPOSE 8080
 

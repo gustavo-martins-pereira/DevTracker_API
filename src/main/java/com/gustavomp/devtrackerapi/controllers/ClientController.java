@@ -7,6 +7,7 @@ import com.gustavomp.devtrackerapi.dtos.responses.client.GetAllClientsResponseDt
 import com.gustavomp.devtrackerapi.dtos.responses.client.GetClientByNameResponseDto;
 import com.gustavomp.devtrackerapi.dtos.responses.client.UpdateClientByIdResponseDto;
 import com.gustavomp.devtrackerapi.services.client.*;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -19,6 +20,7 @@ import java.util.List;
 @RestController
 @RequestMapping(value = "/clients")
 @AllArgsConstructor
+@SecurityRequirement(name = "bearer-key")
 public class ClientController {
 
     private final CreateClientService createClientService;

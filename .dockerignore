@@ -2,4 +2,4 @@
 !Dockerfile
 !target/
 target/*
-!target/devtrackerapi-0.0.1-SNAPSHOT.jar
+!target/devtrackerapi-*.jar

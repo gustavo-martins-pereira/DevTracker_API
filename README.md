@@ -2,12 +2,13 @@
 
 **Gerencie clientes, projetos de desenvolvimento e finanças por meio de uma API REST em Java.**
 
-[![Read this README in English](https://img.shields.io/badge/README-Read_in_English-0969DA?style=for-the-badge)](readme.en.md)
+[![Read this README in English](https://img.shields.io/badge/README-Read_in_English-0969DA?style=for-the-badge)](README.en.md)
 
 ![Java 25](https://img.shields.io/badge/Java-25-ED8B00?style=flat-square)
 ![Spring Boot 4.2.0](https://img.shields.io/badge/Spring_Boot-4.2.0-6DB33F?style=flat-square)
 ![Banco H2](https://img.shields.io/badge/Banco-H2-09476B?style=flat-square)
 ![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square)
+![Licença Unlicense](https://img.shields.io/badge/Licen%C3%A7a-Unlicense-blue?style=flat-square)
 
 A DevTracker API relaciona clientes a projetos de desenvolvimento e registra suas receitas e despesas. Os projetos podem ter preço fixo ou cobrança por hora, e as transações financeiras podem ser consultadas em reais (BRL) ou convertidas para dólares (USD) com uma cotação obtida de um provedor externo.
 
@@ -22,11 +23,13 @@ Desenvolvido como projeto de aprendizado em backend, reúne endpoints REST, regr
 - [Como executar](#como-executar)
 - [Execução com Docker](#execução-com-docker)
 - [Endpoints da API](#endpoints-da-api)
+- [Documentação Swagger](#documentação-swagger)
 - [Coleção do Postman](#coleção-do-postman)
 - [Exemplos de requisições](#exemplos-de-requisições)
 - [Validações e erros](#validações-e-erros)
 - [Testes](#testes)
 - [Configuração e dados](#configuração-e-dados)
+- [Licença](#licença)
 - [Autor](#autor)
 
 ## Funcionalidades
@@ -41,8 +44,10 @@ Desenvolvido como projeto de aprendizado em backend, reúne endpoints REST, regr
 - Consultar transações financeiras por ID ou projeto.
 - Retornar valores em BRL ou convertê-los para USD.
 - Validar campos das requisições e retornar erros estruturados.
+- Explorar e testar os endpoints pela documentação interativa do Swagger UI.
 - Executar a API com Docker Compose e armazenamento persistente em H2.
 
+> [!NOTE]
 > A exclusão de clientes é lógica (soft delete): o cliente é marcado como inativo, sem remover seu registro do banco de dados.
 
 ## Tecnologias
@@ -58,6 +63,7 @@ Desenvolvido como projeto de aprendizado em backend, reúne endpoints REST, regr
 | Jakarta Bean Validation | Validação das requisições |
 | MapStruct | Mapeamento entre entidades e DTOs |
 | Lombok | Geração de construtores e métodos de acesso |
+| springdoc-openapi 3.2.1 / Swagger UI | Especificação OpenAPI e documentação interativa |
 | JUnit Jupiter, Mockito e MockMvc | Testes automatizados de serviços e controllers |
 | Maven Wrapper | Build e gerenciamento de dependências |
 | Docker / Docker Compose | Criação da imagem, configuração e armazenamento persistente |
@@ -68,7 +74,7 @@ Cadastre um usuário em `POST /auth/register` e use as mesmas credenciais em `PO
 
 O login retorna `200 OK` com um JSON no formato `{"token":"<jwt>"}`. O JWT é assinado com HS256, identifica o emissor como `DevTracker API`, contém o username em `sub` e expira em duas horas. Efetue login novamente para obter outro token após a expiração.
 
-A configuração libera requisições `POST /auth/**`. As demais rotas exigem autenticação, incluindo clientes, projetos, transações, câmbio e o console H2. Envie o token nas requisições protegidas pelo cabeçalho `Authorization`.
+A configuração libera requisições `POST /auth/**`, a documentação Swagger (`/swagger-ui.html`, `/swagger-ui/**` e `/v3/api-docs/**`) e o console H2 (`/h2-console/**`). As demais rotas exigem autenticação, incluindo clientes, projetos, transações e câmbio. Envie o token nas requisições protegidas pelo cabeçalho `Authorization`.
 
 ```http
 Authorization: Bearer <jwt>
@@ -107,7 +113,7 @@ src/
 ├── main/
 │   ├── java/com/gustavomp/devtrackerapi/
 │   │   ├── annotations/    # Anotações de validação personalizadas
-│   │   ├── configs/       # Configuração de segurança e integrações
+│   │   ├── configs/       # Configuração de segurança, OpenAPI e integrações
 │   │   ├── filters/       # Filtro de autenticação JWT
 │   │   ├── controllers/   # Endpoints HTTP
 │   │   ├── dtos/          # Records de requisição e resposta
@@ -159,9 +165,10 @@ A URL base da API local é `http://localhost:8080`. Para consultar `/clients`, e
 Também é possível executar o JAR gerado:
 
 ```powershell
-java -jar target/devtrackerapi-0.0.1-SNAPSHOT.jar
+java -jar target/devtrackerapi-1.1.0.jar
 ```
 
+> [!NOTE]
 > A execução local utiliza H2 em memória e `create-drop`. Os dados são temporários e não permanecem após o encerramento da aplicação.
 
 ## Execução com Docker
@@ -186,7 +193,6 @@ JWT_SECRET: "${JWT_SECRET:?Set JWT_SECRET in .env}"
 ```
 
 Sem esse repasse, o contêiner utiliza o fallback `12345` de `application.properties`.
-
 
 O arquivo `.env` está excluído do Git. Não inclua credenciais nos commits.
 
@@ -217,7 +223,8 @@ docker compose up -d
 
 O volume nomeado preserva os arquivos do banco H2 mesmo quando o contêiner é substituído.
 
-> **Exclusão dos dados:** `docker compose down -v` também remove o volume do banco. Utilize esse comando somente quando quiser descartar os dados armazenados.
+> [!WARNING]
+> `docker compose down -v` também remove o volume do banco. Utilize esse comando somente quando quiser descartar os dados armazenados.
 
 ## Endpoints da API
 
@@ -274,6 +281,24 @@ BRL é a moeda padrão das respostas. A conversão para USD altera o valor retor
 
 A conversão de moeda e o endpoint de cotação dependem de acesso ao provedor externo.
 
+## Documentação Swagger
+
+A API publica uma especificação OpenAPI gerada pelo springdoc-openapi e uma interface interativa do Swagger UI para consultar e testar os endpoints pelo navegador.
+
+| Recurso | Execução local | Docker Compose |
+| --- | --- | --- |
+| Swagger UI | `http://localhost:8080/swagger-ui.html` | `http://localhost:8081/swagger-ui.html` |
+| Especificação OpenAPI (JSON) | `http://localhost:8080/v3/api-docs` | `http://localhost:8081/v3/api-docs` |
+
+As páginas da documentação são públicas e não exigem token. Para executar requisições protegidas pelo Swagger UI:
+
+1. Cadastre um usuário em `POST /auth/register` e efetue login em `POST /auth/login` pela própria interface, utilizando **Try it out**.
+2. Copie o valor de `token` da resposta do login.
+3. Selecione **Authorize**, cole o token no campo `bearer-key` (sem o prefixo `Bearer`) e confirme.
+4. Execute as requisições de clientes, projetos, transações e câmbio. O Swagger UI envia o cabeçalho `Authorization: Bearer <jwt>` automaticamente.
+
+A especificação define o esquema de segurança `bearer-key` (HTTP Bearer, formato JWT) em `SpringDocConfig`, aplicado aos controllers protegidos com `@SecurityRequirement`. O JSON de `/v3/api-docs` também pode ser importado em ferramentas compatíveis com OpenAPI, como o Postman.
+
 ## Coleção do Postman
 
 Importe a [coleção do DevTracker no Postman](postman/DevTracker.postman_collection.json) para explorar a API sem escrever manualmente as requisições HTTP.
@@ -312,6 +337,7 @@ A variável exportada está vazia. As requisições utilizam essa variável dest
 
 Após cadastrar o usuário, efetuar login e configurar o Bearer Token, crie um cliente, depois um projeto vinculado a ele e, por fim, as transações do projeto. Substitua os IDs de exemplo pelos IDs retornados pela API. Na busca de cliente por nome, substitua o valor de exemplo `name` pelo nome de um cliente existente.
 
+> [!NOTE]
 > A coleção inclui `GET /awesomeapi/currency/convert?amount=100`, ainda não implementado no controller atual. Para utilizar a conversão disponível, consulte os endpoints de transações com `currency=USD`.
 
 ## Exemplos de requisições
@@ -502,11 +528,16 @@ As suítes organizam os testes existentes. Em cada execução, escolha a suíte 
 | Gerenciamento do schema pelo Hibernate | `create-drop` | `update` |
 | Senha do banco | Vazia | Definida por `DB_PASSWORD` |
 | Chave JWT | `JWT_SECRET`, com fallback `12345` | Fallback `12345` até configurar o repasse da variável |
-| Console web do H2 | Habilitado em `/h2-console`, sujeito à segurança | Desabilitado |
+| Console web do H2 | Habilitado e público em `/h2-console` | Desabilitado |
+| Swagger UI | Público em `/swagger-ui.html` | Público em `/swagger-ui.html` |
 
 O Compose monta o volume `devtracker-data` em `/data`. O nome real do volume no Docker normalmente inclui o prefixo do projeto Compose.
 
 Esta configuração é voltada ao aprendizado. Antes de disponibilizar a API publicamente, revise o controle de acesso, os avisos de dependências, as migrações do banco e as configurações de implantação.
+
+## Licença
+
+Este projeto é software livre de domínio público, distribuído sob a licença [The Unlicense](LICENSE).
 
 ## Autor
 

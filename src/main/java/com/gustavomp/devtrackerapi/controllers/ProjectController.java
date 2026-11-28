@@ -6,6 +6,7 @@ import com.gustavomp.devtrackerapi.dtos.requests.project.UpdateProjectStatusById
 import com.gustavomp.devtrackerapi.dtos.responses.project.*;
 import com.gustavomp.devtrackerapi.models.enums.ProjectStatus;
 import com.gustavomp.devtrackerapi.services.project.*;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -18,6 +19,7 @@ import java.util.List;
 @RestController
 @RequestMapping(value = "/projects")
 @AllArgsConstructor
+@SecurityRequirement(name = "bearer-key")
 public class ProjectController {
 
     private final CreateProjectService createProjectService;

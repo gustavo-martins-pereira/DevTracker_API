@@ -8,6 +8,7 @@ import com.gustavomp.devtrackerapi.services.financialtransaction.CreateFTService
 import com.gustavomp.devtrackerapi.services.financialtransaction.DeleteFTByIdService;
 import com.gustavomp.devtrackerapi.services.financialtransaction.GetAllFTByProjectIdService;
 import com.gustavomp.devtrackerapi.services.financialtransaction.GetFTByIdService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import com.gustavomp.devtrackerapi.models.enums.Currency;
 import lombok.RequiredArgsConstructor;
@@ -22,6 +23,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/financial-transactions")
 @RequiredArgsConstructor
+@SecurityRequirement(name = "bearer-key")
 public class FinancialTransactionController {
 
     private final CreateFTService createFTService;
