@@ -297,7 +297,7 @@ The documentation pages are public and do not require a token. To run protected 
 3. Select **Authorize**, paste the token into the `bearer-key` field (without the `Bearer` prefix), and confirm.
 4. Run the client, project, transaction, and exchange-rate requests. Swagger UI sends the `Authorization: Bearer <jwt>` header automatically.
 
-`SpringDocConfig` defines the `bearer-key` security scheme (HTTP Bearer, JWT format), and the protected controllers apply it with `@SecurityRequirement`. The `/v3/api-docs` JSON can also be imported into OpenAPI-compatible tools such as Postman.
+`SpringDocConfig` defines the `bearer-key` security scheme (HTTP Bearer, JWT format), and the protected controllers apply it with `@SecurityRequirement`. Reusable error responses are also defined in `SpringDocConfig`, and endpoints reference them with `@ApiResponse`. The `/v3/api-docs` JSON can also be imported into OpenAPI-compatible tools such as Postman.
 
 ## Postman collection
 

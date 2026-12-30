@@ -297,7 +297,7 @@ As páginas da documentação são públicas e não exigem token. Para executar 
 3. Selecione **Authorize**, cole o token no campo `bearer-key` (sem o prefixo `Bearer`) e confirme.
 4. Execute as requisições de clientes, projetos, transações e câmbio. O Swagger UI envia o cabeçalho `Authorization: Bearer <jwt>` automaticamente.
 
-A especificação define o esquema de segurança `bearer-key` (HTTP Bearer, formato JWT) em `SpringDocConfig`, aplicado aos controllers protegidos com `@SecurityRequirement`. O JSON de `/v3/api-docs` também pode ser importado em ferramentas compatíveis com OpenAPI, como o Postman.
+A especificação define o esquema de segurança `bearer-key` (HTTP Bearer, formato JWT) em `SpringDocConfig`, aplicado aos controllers protegidos com `@SecurityRequirement`. As respostas de erro reutilizáveis também ficam em `SpringDocConfig` e são referenciadas nos endpoints com `@ApiResponse`. O JSON de `/v3/api-docs` também pode ser importado em ferramentas compatíveis com OpenAPI, como o Postman.
 
 ## Coleção do Postman
 
