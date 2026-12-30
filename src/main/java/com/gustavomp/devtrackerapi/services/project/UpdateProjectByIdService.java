@@ -9,6 +9,7 @@ import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.Optional;
 
 @Service
@@ -22,15 +23,26 @@ public class UpdateProjectByIdService {
         Optional<Project> oldProject = projectRepository.findById(id);
         if (oldProject.isEmpty()) throw new EntityNotFoundException("Project with id " + id + " not found");
 
-        if (updateProjectByIdRequestDto.startDate().isAfter(updateProjectByIdRequestDto.dueDate())) {
-            throw new IllegalArgumentException("Invalid date range, 'startDate' must be after 'dueDate'");
-        }
+        validateDateRange(updateProjectByIdRequestDto, oldProject.get());
 
         Project project = projectMapper.toEntity(updateProjectByIdRequestDto, oldProject.get());
 
         Project updatedProject = projectRepository.save(project);
 
         return projectMapper.toUpdateProjectByIdResponseDto(updatedProject);
+    }
+
+    private void validateDateRange(UpdateProjectByIdRequestDto dto, Project project) {
+        // Dates are not being changed
+        if (dto.startDate() == null && dto.dueDate() == null) return;
+
+        // A missing date keeps its saved value
+        LocalDate startDate = dto.startDate() != null ? dto.startDate() : project.getStartDate();
+        LocalDate dueDate = dto.dueDate() != null ? dto.dueDate() : project.getDueDate();
+
+        if (startDate.isAfter(dueDate)) {
+            throw new IllegalArgumentException("Invalid date range, 'startDate' must not be after 'dueDate'");
+        }
     }
 
 }

@@ -11,6 +11,8 @@ import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -164,11 +166,60 @@ public class UpdateProjectByIdServiceTest {
         when(projectRepository.findById(1L)).thenReturn(Optional.of(new FixedPriceProject()));
 
         // Act & Assert
-        assertThrows(IllegalArgumentException.class, () -> updateProjectByIdService.execute(1L, request));
+        var exception = assertThrows(IllegalArgumentException.class, () -> updateProjectByIdService.execute(1L, request));
+        assertEquals("Invalid date range, 'startDate' must not be after 'dueDate'", exception.getMessage());
 
         verify(projectRepository).findById(1L);
         verify(projectRepository, never()).save(any());
         verifyNoInteractions(projectMapper);
+    }
+
+    // Saved project: 2026-01-10 to 2026-01-20
+    @ParameterizedTest
+    @CsvSource({
+            ",",
+            "2026-01-20,",
+            ",2026-01-10"
+    })
+    @DisplayName("Update Project | Missing dates | Uses the saved dates and saves the project")
+    void execute_whenDatesAreMissing_shouldUseSavedDates(LocalDate startDate, LocalDate dueDate) {
+        // Arrange
+        Project oldProject = projectWithSavedDates();
+        var request = new UpdateProjectByIdRequestDto("Website", null, null, startDate, dueDate);
+        when(projectRepository.findById(1L)).thenReturn(Optional.of(oldProject));
+        when(projectMapper.toEntity(request, oldProject)).thenReturn(oldProject);
+
+        // Act
+        updateProjectByIdService.execute(1L, request);
+
+        // Assert
+        verify(projectRepository).save(oldProject);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "2026-01-21,",
+            ",2026-01-09"
+    })
+    @DisplayName("Update Project | Single date conflicts with the saved one | Throws IllegalArgumentException")
+    void execute_whenSingleDateConflictsWithSavedDate_shouldThrowIllegalArgumentException(LocalDate startDate, LocalDate dueDate) {
+        // Arrange
+        var request = new UpdateProjectByIdRequestDto(null, null, null, startDate, dueDate);
+        when(projectRepository.findById(1L)).thenReturn(Optional.of(projectWithSavedDates()));
+
+        // Act & Assert
+        assertThrows(IllegalArgumentException.class, () -> updateProjectByIdService.execute(1L, request));
+
+        verify(projectRepository, never()).save(any());
+        verifyNoInteractions(projectMapper);
+    }
+
+    private static Project projectWithSavedDates() {
+        Project project = new FixedPriceProject();
+        project.setStartDate(LocalDate.of(2026, 1, 10));
+        project.setDueDate(LocalDate.of(2026, 1, 20));
+
+        return project;
     }
 }
 

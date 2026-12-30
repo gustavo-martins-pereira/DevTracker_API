@@ -23,6 +23,10 @@ public class CreateProjectService {
     private final ProjectMapper projectMapper;
 
     public CreateProjectResponseDto execute(CreateProjectRequestDto createProjectRequestDto) {
+        if (createProjectRequestDto.startDate().isAfter(createProjectRequestDto.dueDate())) {
+            throw new IllegalArgumentException("Invalid date range, 'startDate' must not be after 'dueDate'");
+        }
+
         Client client = clientRepository.findById(createProjectRequestDto.clientId())
                 .orElseThrow(() -> new EntityNotFoundException("Client with id " + createProjectRequestDto.clientId() + " not found"));
 

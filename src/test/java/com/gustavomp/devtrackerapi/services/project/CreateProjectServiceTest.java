@@ -133,4 +133,28 @@ public class CreateProjectServiceTest {
         verify(projectRepository, never()).save(any());
         verifyNoInteractions(projectMapper);
     }
+
+    @Test
+    @DisplayName("Create Project | Start date after due date | Throws IllegalArgumentException")
+    void execute_whenStartDateIsAfterDueDate_shouldThrowIllegalArgumentException() {
+        // Arrange
+        var invalidRequest = new CreateProjectRequestDto(
+                "Website",
+                "Client website",
+                0,
+                LocalDate.of(2026, 2, 1),
+                LocalDate.of(2026, 1, 1),
+                ProjectStatus.IN_PROGRESS,
+                1L,
+                "FIXED_PRICE",
+                new BigDecimal("1000.00"),
+                null
+        );
+
+        // Act & Assert
+        var exception = assertThrows(IllegalArgumentException.class, () -> createProjectService.execute(invalidRequest));
+        assertEquals("Invalid date range, 'startDate' must not be after 'dueDate'", exception.getMessage());
+
+        verifyNoInteractions(clientRepository, projectRepository, projectMapper);
+    }
 }
